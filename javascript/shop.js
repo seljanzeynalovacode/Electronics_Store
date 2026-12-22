@@ -27,22 +27,6 @@ for (let i = 0; i < allShopProducts.length; i++) {
         }
     }
 
-    let badge = card.querySelector(".badge");
-    badge.textContent = product.badge;
-
-    if (product.badge == "HOT") {
-        badge.style.backgroundColor = "#EE5858";
-    } else if (product.badge == "SALE") {
-        badge.style.backgroundColor = "#2DB224";
-    } else if (product.badge == "BEST DEALS") {
-        badge.style.backgroundColor = "#2DA5F3";
-    } else if (product.badge == "25% OFF") {
-        badge.style.backgroundColor = "#EFD33D";
-        badge.style.color = "black";
-    } else {
-        badge.hidden = true;
-    }
-
     if (product.oldPrice > 0) {
         card.querySelector(".shop-price del").textContent = "$" + product.oldPrice.toLocaleString("en-US");
     }

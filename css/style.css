@@ -2,7 +2,6 @@
     margin: 0;
     padding: 0;
 }
-
 body {
     font-family: Arial, sans-serif;
     font-size: 14px;
@@ -12,14 +11,11 @@ a {
     text-decoration: none;
 }
 
-/* Səhifənin məzmununu ortada saxlayırıq */
 .container {
     width: 92%;
     max-width: 1320px;
     margin: auto;
 }
-
-/* Mavi başlıq */
 header {
     background-color: #1b6392;
     color: white;
@@ -32,7 +28,6 @@ header {
     border-bottom: 1px solid #5085a8;
 }
 
-/* Loqo, axtarış və ikonlar */
 .main-header {
     display: flex;
     justify-content: space-between;
@@ -41,6 +36,9 @@ header {
 }
 
 .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
     color: white;
     font-size: 30px;
     font-weight: bold;
@@ -70,7 +68,6 @@ header button {
     gap: 18px;
 }
 
-/* Ağ menyu */
 nav {
     display: flex;
     align-items: center;
@@ -345,7 +342,6 @@ footer .container{
     border-radius: 2px;
 }
 
-/* Shop */
 .page-path{
     background-color: #F2F4F5;
     padding: 25px 0;
@@ -455,31 +451,7 @@ footer .container{
     font-size: 16px;
     font-weight: bold;
 }
-
 .shop-price del{
     color: #929FA5;
     font-weight: normal;
-}
-
-.shop-card .badge{
-    position: absolute;
-    top: 10px;
-    left: 10px;
-    padding: 6px 10px;
-    border-radius: 3px;
-    font-size: 12px;
-    font-weight: bold;
-    color: white;
-}
-
-@media (max-width: 900px){
-    .shop-card{
-        width: 49%;
-    }
-}
-
-@media (max-width: 480px){
-    .shop-card{
-        width: 100%;
-    }
 }
