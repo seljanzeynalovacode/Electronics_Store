@@ -93,8 +93,13 @@ nav a:hover {
     color: #fa8232;
 }
 
-nav span {
+nav .phone {
     margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 18px;
+    color: #191C1F;
 }
 
 /*----------*/
