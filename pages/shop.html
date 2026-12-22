@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop | CLICON</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="top">
+                <p>Welcome to Clicon online eCommerce store.</p>
+                <p>Eng | USD</p>
+            </div>
+
+            <div class="main-header">
+                <a class="logo" href="index.html">◉ CLICON</a>
+
+                <form action="shop.html">
+                    <input type="search" name="q" placeholder="Search for anything..." aria-label="Search products">
+                    <button type="submit">
+                        <img src="../assets/icons/search.svg" alt="Search">
+                    </button>
+                </form>
+
+                <div class="icons">
+                    <a href="card.html">
+                        <img src="../assets/icons/cart.svg" alt="Shopping cart">
+                    </a>
+                    <img src="../assets/icons/heart.svg" alt="Wishlist">
+                    <img src="../assets/icons/user.svg" alt="Account">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav class="container">
+        <a class="category" href="shop.html">All Category ⌄</a>
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="card.html">Shopping Cart</a>
+        <span>☏ +1-202-555-0104</span>
+    </nav>
+
+    <div class="page-path">
+        <div class="container">
+            <a href="index.html">Home</a>
+            <span> &gt; </span>
+            Electronics Devices
+        </div>
+    </div>
+
+    <main class="container">
+        <p class="products-count"><b id="product-count"></b> Results Found</p>
+        <div class="shop-products" id="shop-products"></div>
+    </main>
+
+    <template id="shop-template">
+        <div class="shop-card">
+            <div class="image-box">
+                <img class="shop-image" alt="">
+                <div class="cart-hover">
+                    <img src="../assets/icons/cart.svg" alt="">
+                </div>
+            </div>
+            <span class="badge"></span>
+            <div class="shop-rating">
+                <div class="stars"></div>
+                <span class="reviews"></span>
+            </div>
+            <p class="shop-name"></p>
+            <p class="shop-price"><del></del> <span></span></p>
+        </div>
+    </template>
+
+    <script src="../javascript/data.js"></script>
+    <script src="../javascript/shop.js"></script>
+</body>
+</html>

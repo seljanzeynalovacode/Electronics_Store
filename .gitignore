@@ -1,0 +1,42 @@
+# Editor settings
+.vscode/
+.idea/
+.vs/
+.history/
+*.swp
+*.swo
+*~
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+
+# Build and cache
+dist/
+build/
+.cache/
+coverage/
+
+# Logs
+*.log
+logs/
+Logs/
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+
+# Archives
+*.zip
+*.rar
+*.7z
