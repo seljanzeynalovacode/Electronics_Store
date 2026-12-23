@@ -25,8 +25,9 @@
                 </form>
 
                 <div class="icons">
-                    <a href="card.html">
+                    <a href="card.html" class="cart-icon">
                         <img src="../assets/icons/cart.svg" alt="Shopping cart">
+                        <span id="cart-dot" hidden></span>
                     </a>
                     <img src="../assets/icons/heart.svg" alt="Wishlist">
                     <img src="../assets/icons/user.svg" alt="Account">
@@ -43,8 +44,71 @@
         <span class="phone"><img src="../assets/icons/phone.svg" alt=""> +1-202-555-0104</span>
     </nav>
 
-    <main class="container">
-        <!-- Shopping Cart -->
+    <div class="page-path">
+        <div class="container">
+            <a href="index.html">Home</a>
+            <span> &gt; </span>
+            Shopping Cart
+        </div>
+    </div>
+
+    <main class="container cart-page">
+        <div class="cart-list">
+            <h2>Shopping Cart</h2>
+            <div class="cart-row cart-head">
+                <span>PRODUCTS</span>
+                <span>PRICE</span>
+                <span>QUANTITY</span>
+                <span>SUBTOTAL</span>
+            </div>
+            <div id="cart-items"></div>
+            <p id="empty-cart" hidden>Your cart is empty.</p>
+            <div class="cart-actions">
+                <a href="shop.html">← &nbsp; RETURN TO SHOP</a>
+                <button id="update-cart">UPDATE CART</button>
+            </div>
+            <p id="cart-status" role="status"></p>
+        </div>
+
+        <div class="cart-side">
+            <div class="cart-totals">
+                <h2>Cart Totals</h2>
+                <p>Sub-total <span id="subtotal"></span></p>
+                <p>Shipping <span>Free</span></p>
+                <p>Discount <span id="discount"></span></p>
+                <p id="coupon-row" style="display: none;">Coupon <span id="coupon-discount"></span></p>
+                <p>Tax <span id="tax"></span></p>
+                <p class="cart-total">Total <span id="total" aria-live="polite"></span></p>
+                <button id="checkout">PROCEED TO CHECKOUT &nbsp; →</button>
+            </div>
+
+            <form id="coupon">
+                <h2>Coupon Code</h2>
+                <input id="coupon-code" placeholder="Coupon code" aria-label="Coupon code" required>
+                <button>APPLY COUPON</button>
+                <p id="coupon-status" role="status"></p>
+            </form>
+        </div>
     </main>
+
+    <template id="cart-template">
+        <div class="cart-row">
+            <div class="cart-product">
+                <button class="remove" aria-label="Remove product">×</button>
+                <img alt="">
+                <span class="cart-name"></span>
+            </div>
+            <div><del class="previous-price"></del> <span class="unit-price"></span></div>
+            <div class="quantity">
+                <button class="minus" aria-label="Decrease quantity">−</button>
+                <span class="amount"></span>
+                <button class="plus" aria-label="Increase quantity">+</button>
+            </div>
+            <b class="line-total"></b>
+        </div>
+    </template>
+
+    <script src="../javascript/data.js"></script>
+    <script src="../javascript/card.js"></script>
 </body>
 </html>

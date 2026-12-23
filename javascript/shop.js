@@ -7,7 +7,7 @@ document.getElementById("product-count").textContent = allShopProducts.length;
 for (let i = 0; i < allShopProducts.length; i++) {
     let product = allShopProducts[i];
 
-    // Hər məhsul üçün HTML-dəki kartın bir nüsxəsini yaradırıq.
+    
     let card = template.content.cloneNode(true);
 
     let image = card.querySelector(".shop-image");
@@ -32,5 +32,40 @@ for (let i = 0; i < allShopProducts.length; i++) {
     }
 
     card.querySelector(".shop-price span").textContent = "$" + product.price.toLocaleString("en-US");
+    let button = card.querySelector(".cart-hover");
+    button.onclick = function () {
+        addToCart(product.id);
+    };
+
     shopContainer.appendChild(card);
+}
+
+let message = document.getElementById("cart-message");
+let messageTimer;
+
+function addToCart(id) {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    let found = false;
+
+    // Məhsul səbətdə varsa, yalnız sayını artırırıq.
+    for (let i = 0; i < cart.length; i++) {
+        if (cart[i].id == id) {
+            cart[i].quantity++;
+            found = true;
+            break;
+        }
+    }
+
+    if (!found) {
+        cart.push({ id: id, quantity: 1 });
+    }
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+    updateCartDot();
+
+    message.hidden = false;
+    clearTimeout(messageTimer);
+    messageTimer = setTimeout(function () {
+        message.hidden = true;
+    }, 3000);
 }

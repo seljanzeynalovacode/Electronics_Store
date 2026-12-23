@@ -346,3 +346,10 @@ if (localStorage.getItem("shopProducts") == null) {
 
     localStorage.setItem("shopProducts", JSON.stringify(savedProducts));
 }
+function updateCartDot() {
+    let items = JSON.parse(localStorage.getItem("cart")) || [];
+    document.getElementById("cart-dot").hidden = items.length == 0;
+}
+
+window.addEventListener("pageshow", updateCartDot);
+window.addEventListener("storage", updateCartDot);
