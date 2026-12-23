@@ -15,10 +15,10 @@
             </div>
 
             <div class="main-header">
-                <a class="logo" href="index.html"><img src="../assets/icons/logo-circle.svg" alt=""> CLICON</a>
+                <div class="logo"><img src="../assets/icons/logo-circle.svg" alt=""> CLICON</div>
 
-                <form action="shop.html">
-                    <input type="search" name="q" placeholder="Search for anything..." aria-label="Search products">
+                <form action="shop.html" onsubmit="saveSearch()">
+                    <input type="search" id="search" placeholder="Search for anything..." aria-label="Search products">
                     <button type="submit">
                         <img src="../assets/icons/search.svg" alt="Search">
                     </button>
@@ -27,7 +27,7 @@
                 <div class="icons">
                     <a href="card.html" class="cart-icon">
                         <img src="../assets/icons/cart.svg" alt="Shopping cart">
-                        <span id="cart-dot" hidden></span>
+                        <span id="cart-count" hidden></span>
                     </a>
                     <img src="../assets/icons/heart.svg" alt="Wishlist">
                     <img src="../assets/icons/user.svg" alt="Account">
@@ -37,9 +37,9 @@
     </header>
 
     <nav class="container">
-        <a class="category" href="shop.html">All Category ⌄</a>
+        <span class="category">All Category ⌄</span>
         <a href="index.html">Home</a>
-        <a href="shop.html">Shop</a>
+        <a href="shop.html" class="active">Shop</a>
         <a href="card.html">Shopping Cart</a>
         <span class="phone"><img src="../assets/icons/phone.svg" alt=""> +1-202-555-0104</span>
     </nav>
@@ -57,24 +57,7 @@
         <div class="shop-products" id="shop-products"></div>
     </main>
 
-    <a id="cart-message" href="card.html" hidden>Added to cart · View cart →</a>
-
-    <template id="shop-template">
-        <div class="shop-card">
-            <div class="image-box">
-                <img class="shop-image" alt="">
-                <button class="cart-hover" type="button" aria-label="Add to cart">
-                    <img src="../assets/icons/cart.svg" alt="">
-                </button>
-            </div>
-            <div class="shop-rating">
-                <div class="stars"></div>
-                <span class="reviews"></span>
-            </div>
-            <p class="shop-name"></p>
-            <p class="shop-price"><del></del> <span></span></p>
-        </div>
-    </template>
+    <div id="message-box"></div>
 
     <footer>
         <div class = "container">

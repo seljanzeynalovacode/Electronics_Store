@@ -6,10 +6,6 @@ body {
     font-family: Arial, sans-serif;
     font-size: 14px;
 }
-
-a {
-    text-decoration: none;
-}
 .container {
     width: 92%;
     max-width: 1320px;
@@ -67,14 +63,17 @@ nav {
     padding: 14px 0;
     border-bottom: 1px solid #e4e7e9;
 }
-nav a {
+a {
+    text-decoration: none;
+}
+nav a, nav .category {
     color: #5f6c72;
 }
 .category {
     background-color: #f2f4f5;
     padding: 12px;
 }
-nav a:hover {
+nav a:hover, nav .active {
     color: #fa8232;
 }
 nav .phone {
@@ -401,7 +400,13 @@ footer .container{
     color: #929FA5;
     font-weight: normal;
 }
+/* 3 saniyə sonra səbət bildirişini gizlədirik. */
+@keyframes hideMessage{
+    to { visibility: hidden; }
+}
+
 #cart-message{
+    animation: hideMessage 0s 3s forwards;
     position: fixed;
     bottom: 24px;
     right: 24px;
@@ -595,12 +600,19 @@ footer .container{
 .cart-icon{
     position: relative;
 }
-#cart-dot{
+#cart-count{
     position: absolute;
-    top: -3px;
-    right: -3px;
-    width: 9px;
-    height: 9px;
-    background-color: red;
-    border-radius: 50%;
+    top: -7px;
+    right: -7px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 3px;
+    box-sizing: border-box;
+    border-radius: 12px;
+    background-color: white;
+    color: #1B6392;
+    font-size: 12px;
+    font-weight: bold;
+    text-align: center;
+    line-height: 18px;
 }

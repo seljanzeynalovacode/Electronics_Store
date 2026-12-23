@@ -332,24 +332,74 @@ let shopProducts = [
     }
 ];
 
-if (localStorage.getItem("shopProducts") == null) {
-    localStorage.setItem("shopProducts", JSON.stringify(shopProducts));
-} else {
-    let savedProducts = JSON.parse(localStorage.getItem("shopProducts"));
-
-    for (let product of savedProducts) {
-        let item = shopProducts.find(p => p.id == product.id);
-        if (item) {
-            product.image = item.image;
+// Verilən siyahıda id-si uyğun gələn məhsulu tapırıq.
+function findProductById(list, id) {
+    for (let i = 0; i < list.length; i++) {
+        if (list[i].id == id) {
+            return list[i];
         }
     }
 
-    localStorage.setItem("shopProducts", JSON.stringify(savedProducts));
-}
-function updateCartDot() {
-    let items = JSON.parse(localStorage.getItem("cart")) || [];
-    document.getElementById("cart-dot").hidden = items.length == 0;
+    // Məhsul tapılmadı.
+    return null;
 }
 
-window.addEventListener("pageshow", updateCartDot);
-window.addEventListener("storage", updateCartDot);
+if (localStorage.getItem("shopProducts") == null) {
+    localStorage.setItem("shopProducts", JSON.stringify(shopProducts));
+} else {
+    let savedText = localStorage.getItem("shopProducts");
+    let savedProducts = JSON.parse(savedText);
+
+    // Yaddaşdakı məhsulların şəkil yollarını yeniləyirik.
+    for (let i = 0; i < savedProducts.length; i++) {
+        let productId = savedProducts[i].id;
+        let product = findProductById(shopProducts, productId);
+
+        if (product != null) {
+            savedProducts[i].image = product.image;
+        }
+    }
+
+    let updatedText = JSON.stringify(savedProducts);
+    localStorage.setItem("shopProducts", updatedText);
+}
+
+// Səbət hələ yaradılmayıbsa, boş siyahı qaytarırıq.
+function getCart() {
+    let saved = localStorage.getItem("cart");
+
+    if (saved == null) {
+        return [];
+    }
+
+    return JSON.parse(saved);
+}
+
+// Bütün məhsulların sayını toplayırıq.
+function updateCartCount() {
+    let items = getCart();
+    let count = 0;
+
+    for (let i = 0; i < items.length; i++) {
+        count = count + items[i].quantity;
+    }
+
+    let cartCount = document.getElementById("cart-count");
+    cartCount.textContent = count;
+    if (count == 0) {
+        cartCount.hidden = true;
+    } else {
+        cartCount.hidden = false;
+    }
+}
+
+// Səhifə açılanda və ya başqa səhifədə səbət dəyişəndə sayı yeniləyirik.
+window.onpageshow = updateCartCount;
+window.onstorage = updateCartCount;
+
+// Form göndəriləndə axtarış sözünü yadda saxlayırıq.
+function saveSearch() {
+    let input = document.getElementById("search");
+    let word = input.value;
+    localStorage.setItem("shopSearch", word);
+}
